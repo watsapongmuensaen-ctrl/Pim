@@ -50,15 +50,15 @@
             width: 100%;
             max-width: 1500px;
             margin: 0 auto;
-            padding: 0.6rem clamp(1rem, 3vw, 2.5rem);
-            gap: clamp(0.35rem, 1.2vh, 0.75rem);
+            padding: 0.4rem clamp(1rem, 3vw, 2.5rem);
+            gap: clamp(0.25rem, 0.8vh, 0.55rem);
         }
 
         .display-font { font-family: 'Mali', 'Sarabun', sans-serif; }
 
         /* ---------- Hero ---------- */
         .hero-mascot {
-            font-size: clamp(1.6rem, 3.2vh, 2.6rem);
+            font-size: clamp(1.4rem, 2.6vh, 2rem);
             display: inline-block;
             animation: idle-bob 2.6s ease-in-out infinite;
             filter: drop-shadow(0 6px 10px rgba(255,107,74,0.25));
@@ -123,20 +123,59 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.1rem;
             flex: 0 0 auto;
         }
         .mascot-badge {
-            width: 40px; height: 40px;
+            width: 30px; height: 30px;
             border-radius: 50%;
             background: linear-gradient(135deg, #FFE3D3, #FFF3E4);
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1rem;
             flex-shrink: 0;
         }
         .mascot-badge.state-happy { animation: happy-pop 0.4s ease; }
         .mascot-badge.state-sad { animation: sad-wobble 0.35s ease; }
         .mascot-badge.state-win { animation: win-spin 0.7s ease; }
+        @keyframes happy-pop { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-6deg); } 100% { transform: scale(1); } }
+        @keyframes sad-wobble { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+        @keyframes win-spin { 0% { transform: scale(1) rotate(0); } 50% { transform: scale(1.4) rotate(15deg); } 100% { transform: scale(1) rotate(0); } }
+
+        .streak-badge {
+            display: flex; align-items: center; gap: 0.3rem;
+            background: #FFF6E0;
+            border: 2px solid var(--sun);
+            border-radius: 999px;
+            padding: 0.2rem 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #A6740A;
+            opacity: 0.45;
+            transition: opacity 0.2s ease;
+            flex-shrink: 0;
+        }
+        .streak-badge.lit { opacity: 1; }
+        .streak-badge.pop { animation: streak-pop 0.3s ease; }
+        @keyframes streak-pop { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+        .text-display {
+            white-space: pre-wrap;
+            line-height: 1.65;
+            font-size: clamp(1.3rem, 4.5vh, 2.4rem);
+            word-break: break-word;
+            overflow-y: auto;
+            max-height: 100%;
+            padding: 0.5rem 0.25rem;
+        }
+        .text-display.level-3-mode {
+            text-align: left;
+            line-height: 1.45;
+            padding: 0.35rem 0.75rem;
+            width: fit-content;
+            max-width: 100%;
+            margin: auto;
+            overflow: visible;
+        }
         .char { color: #C9C2D6; transition: color 0.1s; position: relative; }
         .char.correct { color: var(--leaf); font-weight: 600; }
         .char.incorrect { color: var(--berry); text-decoration: underline wavy; }
@@ -224,11 +263,11 @@
         .keyboard {
             display: flex;
             flex-direction: column;
-            gap: clamp(3px, 0.7vh, 6px);
+            gap: clamp(3px, 0.55vh, 5px);
             max-width: 1400px;
             margin: 0 auto;
             background: #F1E9DE;
-            padding: clamp(6px, 1.4vh, 14px);
+            padding: clamp(5px, 1vh, 10px);
             border-radius: 18px;
             box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 10px 24px rgba(43,33,64,0.08);
             width: 100%;
@@ -242,11 +281,11 @@
         .key {
             background: #ffffff;
             border-radius: 9px;
-            padding: clamp(2px, 0.5vh, 5px) 4px;
+            padding: clamp(2px, 0.4vh, 4px) 4px;
             min-width: 52px;
             flex: 1 1 0;
             text-align: center;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 500;
             box-shadow: 0 3px 0 #d8cfc0;
             transition: all 0.1s;
@@ -255,20 +294,20 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            height: clamp(38px, 7.6vh, 64px);
+            height: clamp(34px, 6.2vh, 52px);
         }
 
         .key .shift-char {
-            font-size: clamp(0.85rem, 1.8vh, 1.15rem);
+            font-size: clamp(0.8rem, 1.6vh, 1.05rem);
             color: var(--ink-soft);
-            line-height: 1.1;
+            line-height: 1.05;
             font-weight: 600;
         }
         .key .base-char {
-            font-size: clamp(1rem, 2.2vh, 1.4rem);
+            font-size: clamp(0.95rem, 2vh, 1.3rem);
             color: var(--ink);
             font-weight: 700;
-            line-height: 1.1;
+            line-height: 1.05;
         }
 
         @media (max-width: 768px) {
@@ -376,6 +415,60 @@
             transform: translateY(-2px);
         }
 
+        /* ---------- Quiz Progress & Result Stamp ---------- */
+        .quiz-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 2px solid #E3D2FF;
+            background: #FAF5FF;
+            color: var(--ink-soft);
+            transition: all 0.25s ease;
+        }
+        .quiz-dot.active {
+            border-color: #6B31C4;
+            background: #EEE2FF;
+            color: #6B31C4;
+            transform: scale(1.12);
+        }
+        .quiz-dot.correct {
+            border-color: var(--leaf);
+            background: var(--leaf-soft);
+            color: #1B7A45;
+        }
+        .quiz-dot.wrong {
+            border-color: var(--berry);
+            background: var(--berry-soft);
+            color: #B31432;
+        }
+        .result-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.4rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .result-stamp.passed {
+            background: var(--leaf-soft);
+            color: #1B7A45;
+            border: 3px solid var(--leaf);
+            box-shadow: 0 6px 18px rgba(47, 169, 104, 0.22);
+        }
+        .result-stamp.failed {
+            background: var(--berry-soft);
+            color: #B31432;
+            border: 3px solid var(--berry);
+            box-shadow: 0 6px 18px rgba(255, 77, 109, 0.2);
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
         }
@@ -437,10 +530,10 @@
 
     <div class="app-wrap">
         <!-- Header -->
-        <div class="text-center flex-shrink-0">
+        <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center flex-shrink-0">
             <span class="hero-mascot">🦉</span>
-            <h1 class="display-font font-bold" style="color:var(--coral-dark); font-size:clamp(1.25rem,2.6vh,1.75rem); line-height:1.1;">พิมพ์เพลิน</h1>
-            <p style="color:var(--ink-soft); font-size:clamp(0.7rem,1.5vh,0.85rem);">เกมฝึกพิมพ์ดีดภาษาไทย สำหรับน้องๆ ประถม · โดยครูวรรษพงษ์ หมื่นแสน</p>
+            <h1 class="display-font font-bold" style="color:var(--coral-dark); font-size:clamp(1.2rem,2.3vh,1.6rem); line-height:1.1;">พิมพ์เพลิน</h1>
+            <p class="hidden sm:inline" style="color:var(--ink-soft); font-size:clamp(0.75rem,1.5vh,0.9rem);">· เกมฝึกพิมพ์ดีดภาษาไทย สำหรับน้องๆ ประถม · โดยครูวรรษพงษ์ หมื่นแสน</p>
         </div>
 
         <!-- Level Selector -->
@@ -461,38 +554,38 @@
 
         <!-- Stats Dashboard -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2 w-full flex-shrink-0">
-            <div class="stat-chip px-3 py-2 flex items-center gap-2">
+            <div class="stat-chip px-3 py-1.5 flex items-center gap-2">
                 <div class="stat-icon" style="background:#DFF0FF;">📝</div>
                 <div>
                     <div class="text-xs font-medium leading-tight" style="color:var(--ink-soft)">พิมพ์แล้ว (คำ)</div>
-                    <div class="text-lg stat-num display-font leading-tight" style="color:var(--sky)" id="stat-words">0</div>
+                    <div class="text-base md:text-lg stat-num display-font leading-tight" style="color:var(--sky)" id="stat-words">0</div>
                 </div>
             </div>
-            <div class="stat-chip px-3 py-2 flex items-center gap-2">
+            <div class="stat-chip px-3 py-1.5 flex items-center gap-2">
                 <div class="stat-icon" style="background:var(--leaf-soft);">🎯</div>
                 <div>
                     <div class="text-xs font-medium leading-tight" style="color:var(--ink-soft)">ความแม่นยำ</div>
-                    <div class="text-lg stat-num display-font leading-tight" style="color:var(--leaf)" id="stat-correct-pct">0%</div>
+                    <div class="text-base md:text-lg stat-num display-font leading-tight" style="color:var(--leaf)" id="stat-correct-pct">0%</div>
                 </div>
             </div>
-            <div class="stat-chip px-3 py-2 flex items-center gap-2">
+            <div class="stat-chip px-3 py-1.5 flex items-center gap-2">
                 <div class="stat-icon" style="background:var(--berry-soft);">❌</div>
                 <div>
                     <div class="text-xs font-medium leading-tight" style="color:var(--ink-soft)">พิมพ์ผิด (ครั้ง)</div>
-                    <div class="text-lg stat-num display-font leading-tight" style="color:var(--berry)" id="stat-wrong-count">0</div>
+                    <div class="text-base md:text-lg stat-num display-font leading-tight" style="color:var(--berry)" id="stat-wrong-count">0</div>
                 </div>
             </div>
-            <div class="stat-chip px-3 py-2 flex items-center gap-2">
+            <div class="stat-chip px-3 py-1.5 flex items-center gap-2">
                 <div class="stat-icon" style="background:#FFF1D6;">📉</div>
                 <div>
                     <div class="text-xs font-medium leading-tight" style="color:var(--ink-soft)">สัดส่วนที่ผิด</div>
-                    <div class="text-lg stat-num display-font leading-tight" style="color:#C9820A" id="stat-wrong-pct">0%</div>
+                    <div class="text-base md:text-lg stat-num display-font leading-tight" style="color:#C9820A" id="stat-wrong-pct">0%</div>
                 </div>
             </div>
         </div>
 
         <!-- Game Area -->
-        <div id="game-container" class="px-4 py-3 md:px-6 md:py-4 rounded-3xl text-center">
+        <div id="game-container" class="px-4 py-2 md:px-6 md:py-2.5 rounded-3xl text-center">
             <div class="confetti-layer" id="confetti-layer"></div>
             <div class="game-top-bar">
                 <div class="mascot-badge" id="mascot-badge">🦉</div>
@@ -503,21 +596,45 @@
 
         <!-- Comprehension Quiz Modal (Level 3 Post-Game) -->
         <div id="quiz-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(43, 33, 64, 0.65); backdrop-filter: blur(4px); display: none;">
-            <div class="bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full text-center shadow-2xl border-4 border-[#CDB2FF] animate-[pop-in_0.4s_cubic-bezier(0.34,1.56,0.64,1)]">
-                <div class="text-4xl mb-2">💡</div>
-                <h3 id="quiz-title" class="display-font font-bold text-2xl mb-1" style="color:#6B31C4;">ทดสอบจับใจความนิทาน</h3>
-                <p class="text-sm font-medium mb-5" style="color:var(--ink-soft);">เก่งมากที่พิมพ์จบแล้ว! มาลองตอบคำถามจากเรื่องที่เพิ่งพิมพ์กันดูสิคะ</p>
-                
-                <div id="quiz-question-box" class="p-4 rounded-2xl mb-5 text-left" style="background:#F4EEFF; border: 2px solid #E3D2FF;">
-                    <div class="text-xs font-bold mb-1" style="color:#6B31C4;">คำถามจากเนื้อเรื่อง:</div>
-                    <div id="quiz-question-text" class="font-semibold text-base md:text-lg" style="color:var(--ink);">กำลังโหลดคำถาม...</div>
+            <div class="bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full max-h-[92vh] overflow-y-auto text-center shadow-2xl border-4 border-[#CDB2FF] animate-[pop-in_0.4s_cubic-bezier(0.34,1.56,0.64,1)]">
+                <!-- ส่วนคำถามจับใจความ 5 ข้อ -->
+                <div id="quiz-question-section">
+                    <div class="text-4xl mb-1">💡</div>
+                    <h3 id="quiz-title" class="display-font font-bold text-2xl mb-1" style="color:#6B31C4;">ทดสอบจับใจความ (1/5)</h3>
+                    <p class="text-sm font-medium mb-3" style="color:var(--ink-soft);">เก่งมากที่พิมพ์จบแล้ว! ตอบคำถามให้ครบ 5 ข้อ (ผ่านเกณฑ์ 3 คะแนนขึ้นไป)</p>
+
+                    <!-- แถบจุดแสดงความคืบหน้า 5 ข้อ -->
+                    <div id="quiz-progress-dots" class="flex justify-center items-center gap-2 mb-4"></div>
+
+                    <div id="quiz-question-box" class="p-4 rounded-2xl mb-4 text-left" style="background:#F4EEFF; border: 2px solid #E3D2FF;">
+                        <div class="text-xs font-bold mb-1" style="color:#6B31C4;">คำถามจากเนื้อเรื่อง:</div>
+                        <div id="quiz-question-text" class="font-semibold text-base md:text-lg" style="color:var(--ink);">กำลังโหลดคำถาม...</div>
+                    </div>
+
+                    <div id="quiz-options-grid" class="grid grid-cols-1 gap-2.5 mb-4">
+                        <!-- Options injected dynamically -->
+                    </div>
+
+                    <div id="quiz-feedback" class="text-sm font-bold min-h-[1.5rem] mb-1"></div>
                 </div>
 
-                <div id="quiz-options-grid" class="grid grid-cols-1 gap-2.5 mb-4">
-                    <!-- Options injected dynamically -->
-                </div>
+                <!-- ส่วนสรุปคะแนนหลังตอบครบ 5 ข้อ -->
+                <div id="quiz-result-section" style="display: none;">
+                    <div id="quiz-result-icon" class="text-6xl mb-3">🏆</div>
+                    <div id="quiz-result-stamp-wrap" class="mb-4"></div>
 
-                <div id="quiz-feedback" class="text-sm font-bold min-h-[1.5rem] mb-2"></div>
+                    <div class="p-4 rounded-2xl mb-4" style="background:#FFF8F0; border: 2px solid #FFE0B5;">
+                        <div class="text-sm font-semibold mb-1" style="color:var(--ink-soft);">คะแนนการจับใจความของคุณ</div>
+                        <div id="quiz-score-display" class="display-font font-extrabold text-4xl mb-2" style="color:var(--ink);">0 / 5</div>
+                        <div id="quiz-result-dots" class="flex justify-center items-center gap-2"></div>
+                    </div>
+
+                    <p id="quiz-result-message" class="text-sm md:text-base font-medium mb-5" style="color:var(--ink-soft);"></p>
+
+                    <button id="quiz-result-action-btn" class="w-full py-3.5 px-6 rounded-2xl font-bold text-base md:text-lg text-white shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0">
+                        ดำเนินการต่อ
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -526,7 +643,7 @@
     </div>
 
     <script>
-        // คลังคำศัพท์และบทความ พร้อมคำถามจับใจความสำหรับระดับ 3 (3 คำถามต่อเรื่อง)
+        // คลังคำศัพท์และบทความ พร้อมคำถามจับใจความสำหรับระดับ 3 (5 คำถามต่อเรื่อง)
         const words = {
             1: [
                 "ฟหกด", "เาสว", "แมว", "โรงเรียน", "ดินสอ", "คุณครู", "กระเป๋า", "เพื่อน", "สมุด", "ไม้บรรทัด",
@@ -559,7 +676,9 @@
                     questions: [
                         { question: "เหตุใดเต่าจึงเป็นผู้ชนะการแข่งขันวิ่ง?", options: ["เต่าวิ่งเร็วที่สุดในป่า", "มีความพยายามและเดินไม่หยุดพัก", "กระต่ายบาดเจ็บ", "ใช้ทางลัด"], answer: 1 },
                         { question: "กระต่ายทำสิ่งใดระหว่างการแข่งขัน?", options: ["เก็บแครอทกิน", "แอบนอนหลับใต้ต้นไม้", "หลงทาง", "แวะคุยกับเพื่อน"], answer: 1 },
-                        { question: "ข้อคิดจากเรื่องนี้คืออะไร?", options: ["ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น", "การแข่งขันเป็นสิ่งไม่ดี", "กระต่ายมักจะแพ้เสมอ", "การนอนหลับทำให้สุขภาพดี"], answer: 0 }
+                        { question: "ข้อคิดจากเรื่องนี้คืออะไร?", options: ["ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น", "การแข่งขันเป็นสิ่งไม่ดี", "กระต่ายมักจะแพ้เสมอ", "การนอนหลับทำให้สุขภาพดี"], answer: 0 },
+                        { question: "เต่ากับกระต่ายวิ่งแข่งกันที่สถานที่ใด?", options: ["ในป่าใหญ่", "ริมชายหาด", "ในสวนสัตว์", "บนภูเขาหิมะ"], answer: 0 },
+                        { question: "กระต่ายแพ้การแข่งขันเพราะมีนิสัยอย่างไร?", options: ["ขยันเกินไป", "ประมาท", "ใจดีเกินไป", "ขี้อาย"], answer: 1 }
                     ]
                 },
                 {
@@ -567,7 +686,9 @@
                     questions: [
                         { question: "ประโยชน์ของการออมเงินคืออะไร?", options: ["ทำให้มีเงินเก็บไว้ใช้ในยามจำเป็น", "ทำให้ได้ของเล่นใหม่ทันที", "ทำให้เพื่อนๆ อิจฉา", "ทำให้กระปุกหนักขึ้น"], answer: 0 },
                         { question: "เราควรหยอดกระปุกออมสินบ่อยแค่ไหน?", options: ["ปีละครั้ง", "เดือนละครั้ง", "สัปดาห์ละครั้ง", "ในทุกๆ วัน"], answer: 3 },
-                        { question: "เมื่อกระปุกออมสินเต็มแล้ว ควรนำเงินไปที่ไหน?", options: ["ไปซื้อขนม", "นำไปฝากธนาคาร", "ซ่อนไว้ใต้เตียง", "แบ่งให้เพื่อนทั้งหมด"], answer: 1 }
+                        { question: "เมื่อกระปุกออมสินเต็มแล้ว ควรนำเงินไปที่ไหน?", options: ["ไปซื้อขนม", "นำไปฝากธนาคาร", "ซ่อนไว้ใต้เตียง", "แบ่งให้เพื่อนทั้งหมด"], answer: 1 },
+                        { question: "การรู้จักประหยัดจะส่งผลดีต่อเราในอนาคตอย่างไร?", options: ["ทำให้มีของเล่นเต็มบ้าน", "ทำให้เราไม่ลำบากในอนาคต", "ทำให้ไม่ต้องเรียนหนังสือ", "ทำให้กระปุกสวยขึ้น"], answer: 1 },
+                        { question: "เนื้อเรื่องกล่าวว่าการออมเงินเป็นสิ่งที่ดีมากสำหรับใคร?", options: ["สำหรับเด็กๆ", "สำหรับนักกีฬาเท่านั้น", "สำหรับสัตว์เลี้ยง", "สำหรับผู้ใหญ่เท่านั้น"], answer: 0 }
                     ]
                 },
                 {
@@ -575,7 +696,9 @@
                     questions: [
                         { question: "ลูกหมูตัวแรกสร้างบ้านด้วยวัสดุใด?", options: ["ไม้", "ฟาง", "อิฐ", "ปูน"], answer: 1 },
                         { question: "บ้านของหมูตัวใดที่แข็งแรงจนหมาป่าเป่าไม่พัง?", options: ["ตัวที่หนึ่ง", "ตัวที่สอง", "ตัวที่สาม", "พังทุกหลัง"], answer: 2 },
-                        { question: "ลูกหมูตัวที่สามมีนิสัยอย่างไรจึงใช้อิฐสร้างบ้าน?", options: ["ขี้เกียจ", "ฉลาดและขยันกว่าใคร", "เห็นแก่ตัว", "ชอบเลียนแบบ"], answer: 1 }
+                        { question: "ลูกหมูตัวที่สามมีนิสัยอย่างไรจึงใช้อิฐสร้างบ้าน?", options: ["ขี้เกียจ", "ฉลาดและขยันกว่าใคร", "เห็นแก่ตัว", "ชอบเลียนแบบ"], answer: 1 },
+                        { question: "ลูกหมูตัวที่สองใช้วัสดุใดสร้างบ้าน?", options: ["ฟาง", "ไม้", "อิฐ", "ใบตอง"], answer: 1 },
+                        { question: "เมื่อหมาป่าเป่าบ้านอิฐไม่พัง หมาป่าทำอย่างไรในตอนจบ?", options: ["พังประตูเข้าไปได้", "หมดแรง ยอมแพ้ และเดินหนีไป", "ขออยู่ด้วยกัน", "ชวนลูกหมูไปเล่น"], answer: 1 }
                     ]
                 },
                 {
@@ -583,7 +706,9 @@
                     questions: [
                         { question: "ผักและผลไม้มีประโยชน์เด่นๆ อย่างไร?", options: ["ทำให้ฟันขาว", "มีวิตามินช่วยให้แข็งแรงและขับถ่ายสะดวก", "ทำให้นอนหลับง่าย", "ช่วยให้วิ่งเร็ว"], answer: 1 },
                         { question: "เด็กๆ ควรรับประทานผักบ่อยแค่ไหน?", options: ["วันละครั้ง", "เฉพาะตอนป่วย", "ในทุกๆ มื้อ", "ไม่จำเป็นต้องทาน"], answer: 2 },
-                        { question: "การมีภูมิคุ้มกันที่ดีส่งผลอย่างไร?", options: ["ทำให้ไม่ป่วยง่าย", "ทำให้ตัวสูงที่สุดในห้อง", "ทำให้สายตาดี", "ทำให้ฉลาดขึ้นทันที"], answer: 0 }
+                        { question: "การมีภูมิคุ้มกันที่ดีส่งผลอย่างไร?", options: ["ทำให้ไม่ป่วยง่าย", "ทำให้ตัวสูงที่สุดในห้อง", "ทำให้สายตาดี", "ทำให้ฉลาดขึ้นทันที"], answer: 0 },
+                        { question: "การรับประทานผักทุกมื้อช่วยให้ร่างกายเป็นอย่างไร?", options: ["เจริญเติบโตและมีภูมิคุ้มกัน", "ง่วงนอนตลอดวัน", "วิ่งช้าลง", "หิวบ่อยขึ้น"], answer: 0 },
+                        { question: "ในผักและผลไม้มีสารอาหารชนิดใดอยู่มากมายตามเนื้อเรื่อง?", options: ["น้ำตาล", "วิตามิน", "เกลือ", "น้ำมัน"], answer: 1 }
                     ]
                 },
                 {
@@ -591,7 +716,9 @@
                     questions: [
                         { question: "การดื่มนมตอนเช้าช่วยเรื่องอะไร?", options: ["ช่วยให้สมองแจ่มใส", "ทำให้หิวข้าว", "ทำให้อิ่มจนจุก", "ช่วยให้ผมยาวเร็ว"], answer: 0 },
                         { question: "สารอาหารใดในนมวัวที่ทำให้กระดูกและฟันแข็งแรง?", options: ["วิตามินซี", "ไขมัน", "คาร์โบไฮเดรต", "โปรตีนและแคลเซียม"], answer: 3 },
-                        { question: "เด็กๆ ควรดื่มนมอย่างน้อยวันละกี่แก้ว?", options: ["หนึ่งแก้ว", "สองแก้ว", "สามแก้ว", "ครึ่งแก้ว"], answer: 1 }
+                        { question: "เด็กๆ ควรดื่มนมอย่างน้อยวันละกี่แก้ว?", options: ["หนึ่งแก้ว", "สองแก้ว", "สามแก้ว", "ครึ่งแก้ว"], answer: 1 },
+                        { question: "เนื้อเรื่องแนะนำให้ดื่มนมในช่วงเวลาใดเพื่อช่วยให้สมองแจ่มใส?", options: ["ตอนดึก", "ตอนเช้า", "ตอนบ่ายคล้อย", "ตอนเที่ยงคืน"], answer: 1 },
+                        { question: "อวัยวะส่วนใดของร่างกายที่จะแข็งแรงมากยิ่งขึ้นจากการดื่มนม?", options: ["เส้นผมและเล็บ", "กระดูกและฟัน", "ผิวหนังและหู", "จมูกและตา"], answer: 1 }
                     ]
                 },
                 {
@@ -599,7 +726,9 @@
                     questions: [
                         { question: "ครอบครัวนี้มีสมาชิกทั้งหมดกี่คน?", options: ["3 คน", "4 คน", "5 คน", "6 คน"], answer: 1 },
                         { question: "ครอบครัวนี้มักจะไปเที่ยวที่ไหนในวันหยุด?", options: ["สวนสนุก", "สวนสัตว์", "พิพิธภัณฑ์", "ห้างสรรพสินค้า"], answer: 1 },
-                        { question: "สัตว์ตัวใดที่ผู้เขียนชอบดูมันกินกล้วย?", options: ["ยีราฟ", "ลิง", "ช้าง", "ฮิปโป"], answer: 2 }
+                        { question: "สัตว์ตัวใดที่ผู้เขียนชอบดูมันกินกล้วย?", options: ["ยีราฟ", "ลิง", "ช้าง", "ฮิปโป"], answer: 2 },
+                        { question: "นอกจากช้างแล้ว ผู้เขียนชอบดูสัตว์ชนิดใดในสวนสัตว์?", options: ["สิงโตเจ้าป่า", "ยีราฟคอยาว", "หมีแพนด้า", "นกเพนกวิน"], answer: 1 },
+                        { question: "ครอบครัวนี้ทำกิจกรรมใดร่วมกันในสวนสัตว์?", options: ["ว่ายน้ำและตกปลา", "เดินเล่น ถ่ายรูป และกินไอศกรีม", "ปั่นจักรยานแข่งกัน", "ปลูกต้นไม้และรดน้ำ"], answer: 1 }
                     ]
                 },
                 {
@@ -607,7 +736,9 @@
                     questions: [
                         { question: "การออกกำลังกายส่งผลดีอย่างไร?", options: ["ทำให้เบื่ออาหาร", "ทำให้ร่างกายแข็งแรงและสดชื่น", "ทำให้นอนไม่หลับ", "ทำให้ปวดเมื่อยตลอดไป"], answer: 1 },
                         { question: "เราควรออกกำลังกายอย่างน้อยวันละกี่นาที?", options: ["10 นาที", "20 นาที", "30 นาที", "60 นาที"], answer: 2 },
-                        { question: "ผลพลอยได้ของเด็กที่ชอบออกกำลังกายคืออะไร?", options: ["จะเรียนเก่งที่สุด", "จะอารมณ์ดีตลอดวัน", "จะไม่ต้องไปโรงเรียน", "จะได้ขนมเป็นรางวัล"], answer: 1 }
+                        { question: "ผลพลอยได้ของเด็กที่ชอบออกกำลังกายคืออะไร?", options: ["จะเรียนเก่งที่สุด", "จะอารมณ์ดีตลอดวัน", "จะไม่ต้องไปโรงเรียน", "จะได้ขนมเป็นรางวัล"], answer: 1 },
+                        { question: "กิจกรรมใดที่เนื้อเรื่องแนะนำให้ทำเพื่อออกกำลังกาย?", options: ["นั่งดูทีวีและเล่นเกม", "วิ่งเล่น กระโดดเชือก หรือเต้นแอโรบิก", "นอนหลับกลางวัน", "กินขนมหวาน"], answer: 1 },
+                        { question: "การออกกำลังกายช่วยให้เหงื่อออกและทำให้ร่างกายรู้สึกอย่างไร?", options: ["อ่อนเพลียและซึมเศร้า", "สดชื่นและกระปรี้กระเปร่า", "หิวจัดและหงุดหงิด", "หนาวสั่น"], answer: 1 }
                     ]
                 },
                 {
@@ -615,7 +746,9 @@
                     questions: [
                         { question: "จุดประสงค์หลักของการแปรงฟันก่อนนอนคืออะไร?", options: ["เพื่อป้องกันฟันผุและแมงกินฟัน", "เพื่อรักษาอาการปวดหัว", "เพื่อให้ฟันขาววิ้ง", "เพื่อให้มีน้ำลายมาก"], answer: 0 },
                         { question: "ควรบีบยาสีฟันปริมาณเท่าใด?", options: ["เต็มแปรง", "ครึ่งแปรง", "เท่าเมล็ดถั่วเขียว", "เท่าเหรียญสิบบาท"], answer: 2 },
-                        { question: "วิธีการแปรงฟันที่ถูกต้องตามเนื้อเรื่องคือวิธีใด?", options: ["แปรงแรงๆ เฉพาะฟันหน้า", "แปรงขึ้นลงให้สะอาดทั่วซอกมุม", "แปรงซ้ายขวาอย่างรวดเร็ว", "แค่อมยาสีฟันแล้วบ้วนทิ้ง"], answer: 1 }
+                        { question: "วิธีการแปรงฟันที่ถูกต้องตามเนื้อเรื่องคือวิธีใด?", options: ["แปรงแรงๆ เฉพาะฟันหน้า", "แปรงขึ้นลงให้สะอาดทั่วซอกมุม", "แปรงซ้ายขวาอย่างรวดเร็ว", "แค่อมยาสีฟันแล้วบ้วนทิ้ง"], answer: 1 },
+                        { question: "ตามเนื้อเรื่อง เราต้องแปรงฟันให้สะอาดในช่วงเวลาใด?", options: ["หลังกินขนมเท่านั้น", "ก่อนนอนทุกคืน", "เฉพาะวันหยุด", "สัปดาห์ละครั้ง"], answer: 1 },
+                        { question: "เมื่อตื่นเช้ามาหลังจากแปรงฟันสะอาดแล้ว ลมหายใจจะเป็นอย่างไร?", options: ["หอมสดชื่น", "แห้งผาก", "เหม็นอับ", "เย็นจัด"], answer: 0 }
                     ]
                 },
                 {
@@ -623,7 +756,9 @@
                     questions: [
                         { question: "สุนัขในเรื่องมีชื่อว่าอะไร?", options: ["เจ้าตูบ", "เจ้าด่าง", "เจ้าดำ", "เจ้าจุด"], answer: 1 },
                         { question: "สุนัขชอบเล่นของเล่นอะไร?", options: ["ตุ๊กตาหมี", "จานร่อน", "ลูกบอลสีแดง", "กระดูกยาง"], answer: 2 },
-                        { question: "เมื่อเจ้าของกลับจากโรงเรียน สุนัขแสดงอาการอย่างไร?", options: ["นอนหลับไม่สนใจ", "กระดิกหางและวิ่งมารอรับ", "เห่าเสียงดังด้วยความโกรธ", "วิ่งหนีไปซ่อนตัว"], answer: 1 }
+                        { question: "เมื่อเจ้าของกลับจากโรงเรียน สุนัขแสดงอาการอย่างไร?", options: ["นอนหลับไม่สนใจ", "กระดิกหางและวิ่งมารอรับ", "เห่าเสียงดังด้วยความโกรธ", "วิ่งหนีไปซ่อนตัว"], answer: 1 },
+                        { question: "เจ้าด่างมักวิ่งมารอรับเจ้าของที่บริเวณใด?", options: ["ที่หน้าโรงเรียน", "ที่หน้าบ้าน", "ในห้องนอน", "ที่สวนสาธารณะ"], answer: 1 },
+                        { question: "ผู้เขียนบรรยายว่าเจ้าด่างเป็นเพื่อนเล่นที่มีลักษณะอย่างไร?", options: ["ขี้เกียจ", "ดุร้าย", "ซื่อสัตย์", "ขี้ตกใจ"], answer: 2 }
                     ]
                 },
                 {
@@ -631,7 +766,9 @@
                     questions: [
                         { question: "ประเทศไทยมีฤดูหลักทั้งหมดกี่ฤดู?", options: ["2 ฤดู", "3 ฤดู", "4 ฤดู", "5 ฤดู"], answer: 1 },
                         { question: "ต้นไม้ใบหญ้าจะเขียวชอุ่มในฤดูใด?", options: ["ฤดูร้อน", "ฤดูหนาว", "ฤดูฝน", "ฤดูใบไม้ร่วง"], answer: 2 },
-                        { question: "เหตุใดผู้เขียนจึงรักประเทศไทย?", options: ["เพราะมีอากาศหนาวตลอดปี", "เพราะมีธรรมชาติที่อุดมสมบูรณ์", "เพราะมีหิมะตก", "เพราะไม่มีฝนเลย"], answer: 1 }
+                        { question: "เหตุใดผู้เขียนจึงรักประเทศไทย?", options: ["เพราะมีอากาศหนาวตลอดปี", "เพราะมีธรรมชาติที่อุดมสมบูรณ์", "เพราะมีหิมะตก", "เพราะไม่มีฝนเลย"], answer: 1 },
+                        { question: "ในฤดูหนาว ผู้คนนิยมสวมใส่สิ่งใดตามเนื้อเรื่อง?", options: ["เสื้อกันฝน", "เสื้อกันหนาวสีสันสดใส", "ชุดว่ายน้ำ", "หมวกกันแดด"], answer: 1 },
+                        { question: "ฤดูใดในเนื้อเรื่องที่บรรยายว่าแสนเย็นสบาย?", options: ["ฤดูร้อน", "ฤดูฝน", "ฤดูหนาว", "ฤดูใบไม้ผลิ"], answer: 2 }
                     ]
                 },
                 {
@@ -639,7 +776,9 @@
                     questions: [
                         { question: "ใครเป็นผู้รบกวนการนอนหลับของราชสีห์?", options: ["นายพราน", "หนูตัวเล็ก", "กระต่ายป่า", "นกฮูก"], answer: 1 },
                         { question: "หนูให้สัญญาอะไรเพื่อแลกกับการรอดชีวิต?", options: ["จะหาอาหารมาให้", "จะมอบสมบัติให้", "จะกลับมาตอบแทนคุณ", "จะเป็นคนรับใช้ตลอดไป"], answer: 2 },
-                        { question: "หนูตอบแทนคุณราชสีห์ด้วยวิธีใด?", options: ["ช่วยต่อสู้กับนายพราน", "กัดบ่วงแร้วที่รัดราชสีห์จนขาด", "พาราชสีห์ไปซ่อนตัว", "รักษาแผลให้ราชสีห์"], answer: 1 }
+                        { question: "หนูตอบแทนคุณราชสีห์ด้วยวิธีใด?", options: ["ช่วยต่อสู้กับนายพราน", "กัดบ่วงแร้วที่รัดราชสีห์จนขาด", "พาราชสีห์ไปซ่อนตัว", "รักษาแผลให้ราชสีห์"], answer: 1 },
+                        { question: "ราชสีห์กำลังทำอะไรอยู่ใต้ต้นไม้ในตอนเริ่มต้นเรื่อง?", options: ["กำลังกินอาหาร", "กำลังนอนหลับ", "กำลังวิ่งเล่น", "กำลังซ่อนตัว"], answer: 1 },
+                        { question: "เมื่อราชสีห์ตื่นขึ้นมาเพราะหนูวิ่งข้ามตัว ราชสีห์รู้สึกอย่างไร?", options: ["ดีใจ", "โกรธ", "สงสาร", "หวาดกลัว"], answer: 1 }
                     ]
                 },
                 {
@@ -647,7 +786,9 @@
                     questions: [
                         { question: "กบฝูงนี้ร้องขอสิ่งใดจากเทวดา?", options: ["อาหารอร่อยๆ", "เจ้านาย", "บึงที่กว้างกว่าเดิม", "ปีกสำหรับบิน"], answer: 1 },
                         { question: "เจ้านายสิ่งแรกที่เทวดาส่งลงมาให้คืออะไร?", options: ["งูเห่า", "ก้อนหิน", "ขอนไม้", "นกกระสา"], answer: 2 },
-                        { question: "จุดจบของฝูงกบเป็นอย่างไร?", options: ["ได้เจ้านายที่เก่งและใจดี", "ถูกนกกระสาจิกกินจนหมด", "ย้ายไปอยู่บึงอื่นอย่างสงบ", "เทวดาลงมาปกครองเอง"], answer: 1 }
+                        { question: "จุดจบของฝูงกบเป็นอย่างไร?", options: ["ได้เจ้านายที่เก่งและใจดี", "ถูกนกกระสาจิกกินจนหมด", "ย้ายไปอยู่บึงอื่นอย่างสงบ", "เทวดาลงมาปกครองเอง"], answer: 1 },
+                        { question: "กบฝูงนี้อาศัยอยู่ที่ใด?", options: ["ในทะเล", "ในบึง", "บนภูเขา", "ในแม่น้ำเชี่ยว"], answer: 1 },
+                        { question: "ทำไมเทวดาจึงส่งนกกระสาลงมาที่บึง?", options: ["เพราะเทวดาโมโหที่กบไม่พอใจและเรียกร้องมากเกินไป", "เพราะกบขอให้นกกระสามาช่วย", "เพราะนกกระสาหลงทางมาเอง", "เพราะอยากให้กบมีเพื่อนเล่น"], answer: 0 }
                     ]
                 },
                 {
@@ -655,7 +796,9 @@
                     questions: [
                         { question: "มดงานทำอะไรในช่วงฤดูร้อน?", options: ["พักผ่อนใต้ต้นไม้", "ขยันหาอาหารเก็บไว้", "ร้องเพลงกับตั๊กแตน", "สร้างบ้านใหม่"], answer: 1 },
                         { question: "เพราะเหตุใดตั๊กแตนจึงไม่มีอาหารกินในฤดูหนาว?", options: ["อาหารโดนขโมยไป", "เอาแต่เล่นสนุกและไม่ยอมหาอาหารเก็บไว้", "มดแย่งอาหารไปหมด", "อาหารเน่าเสีย"], answer: 1 },
-                        { question: "ตั๊กแตนแก้ปัญหาความหิวอย่างไร?", options: ["อดทนจนถึงฤดูร้อน", "ย้ายไปเมืองอื่น", "ไปขอแบ่งอาหารจากฝูงมด", "กินหญ้าแห้งแทน"], answer: 2 }
+                        { question: "ตั๊กแตนแก้ปัญหาความหิวอย่างไร?", options: ["อดทนจนถึงฤดูร้อน", "ย้ายไปเมืองอื่น", "ไปขอแบ่งอาหารจากฝูงมด", "กินหญ้าแห้งแทน"], answer: 2 },
+                        { question: "ในช่วงฤดูร้อน ตั๊กแตนใช้เวลาทำสิ่งใด?", options: ["ช่วยมดขนอาหาร", "ร้องเพลงและเล่นสนุกไปวันๆ", "ซ่อมแซมรัง", "นอนหลับตลอดวัน"], answer: 1 },
+                        { question: "นิทานเรื่องมดกับตั๊กแตนให้ข้อคิดสำคัญเรื่องใด?", options: ["รู้จักเตรียมพร้อมสำหรับอนาคต", "การร้องเพลงเป็นสิ่งไม่ดี", "ไม่ควรอยู่ใกล้ฝูงมด", "ฤดูหนาวอันตรายเกินไป"], answer: 0 }
                     ]
                 },
                 {
@@ -663,7 +806,9 @@
                     questions: [
                         { question: "สุนัขจิ้งจอกต้องการสิ่งใดจากอีกา?", options: ["ขนนก", "ชิ้นเนื้อ", "อยากเป็นเพื่อน", "รังนก"], answer: 1 },
                         { question: "จิ้งจอกใช้อุบายใดเพื่อให้ได้สิ่งที่ต้องการ?", options: ["ข่มขู่ด้วยเสียงคำราม", "แกล้งพูดชมว่ากามีเสียงไพเราะ", "ขอแบ่งกันกินดีๆ", "ปีนต้นไม้ขึ้นไปแย่ง"], answer: 1 },
-                        { question: "ข้อคิดจากเรื่องนี้คืออะไร?", options: ["ไม่ควรหลงเชื่อคำเยินยอ", "ควรแบ่งปันอาหารให้ผู้อื่น", "การร้องเพลงเป็นสิ่งดี", "สัตว์ป่าควรเป็นเพื่อนกัน"], answer: 0 }
+                        { question: "ข้อคิดจากเรื่องนี้คืออะไร?", options: ["ไม่ควรหลงเชื่อคำเยินยอ", "ควรแบ่งปันอาหารให้ผู้อื่น", "การร้องเพลงเป็นสิ่งดี", "สัตว์ป่าควรเป็นเพื่อนกัน"], answer: 0 },
+                        { question: "กาบินมาเกาะอยู่ที่ใดพร้อมชิ้นเนื้อ?", options: ["บนหลังคาบ้าน", "บนกิ่งไม้", "บนก้อนหิน", "บนพื้นหญ้า"], answer: 1 },
+                        { question: "เหตุใดชิ้นเนื้อจึงหล่นลงมาจากปากของกา?", options: ["เพราะกาบินเร็วเกินไป", "เพราะกาหลงกลอ้าปากร้องเพลง", "เพราะลมพัดแรง", "เพราะกากระหายน้ำ"], answer: 1 }
                     ]
                 },
                 {
@@ -671,7 +816,9 @@
                     questions: [
                         { question: "เด็กเลี้ยงแกะมีนิสัยไม่ดีอย่างไร?", options: ["ขี้เกียจต้อนแกะ", "ชอบโกหกชาวบ้านว่าหมาป่ามา", "ชอบขโมยแกะไปขาย", "ชอบหลับตอนทำงาน"], answer: 1 },
                         { question: "เมื่อหมาป่ามาจริงๆ เกิดอะไรขึ้น?", options: ["ชาวบ้านมาช่วยทัน", "หมาป่าวิ่งหนีไปเอง", "ไม่มีใครมาช่วยเพราะไม่เชื่อ", "เด็กต่อสู้กับหมาป่าชนะ"], answer: 2 },
-                        { question: "นิทานเรื่องนี้สอนให้รู้ว่าอะไร?", options: ["เด็กควรเลี้ยงแกะด้วยความระวัง", "คนโกหกมักไม่มีใครเชื่อถือ", "หมาป่าเป็นสัตว์ดุร้าย", "ชาวบ้านใจร้ายที่ไม่มาช่วย"], answer: 1 }
+                        { question: "นิทานเรื่องนี้สอนให้รู้ว่าอะไร?", options: ["เด็กควรเลี้ยงแกะด้วยความระวัง", "คนโกหกมักไม่มีใครเชื่อถือ", "หมาป่าเป็นสัตว์ดุร้าย", "ชาวบ้านใจร้ายที่ไม่มาช่วย"], answer: 1 },
+                        { question: "ในครั้งแรกที่เด็กเลี้ยงแกะโกหก ชาวบ้านทำอย่างไร?", options: ["ไม่สนใจและนอนต่อ", "ตกใจและวิ่งมาช่วย", "ไล่เด็กเลี้ยงแกะออกจากหมู่บ้าน", "แจ้งตำรวจทันที"], answer: 1 },
+                        { question: "สัตว์ร้ายชนิดใดที่วิ่งเข้ามาในฝูงแกะจริงๆ ในภายหลัง?", options: ["เสือโคร่ง", "หมาป่าตัวใหญ่", "หมีป่า", "สิงโต"], answer: 1 }
                     ]
                 },
                 {
@@ -679,7 +826,9 @@
                     questions: [
                         { question: "ห่านตัวนี้มีความพิเศษอย่างไร?", options: ["พูดภาษามนุษย์ได้", "ออกไข่เป็นทองคำวันละฟอง", "ขนเป็นสีทอง", "วิ่งเร็วที่สุดในฟาร์ม"], answer: 1 },
                         { question: "ชาวนาตัดสินใจผ่าท้องห่านเพราะอะไร?", options: ["ห่านป่วยหนัก", "ต้องการกินเนื้อห่าน", "ความโลภอยากได้ไข่ทองคำทั้งหมดคราวเดียว", "ห่านไม่ออกไข่อีกแล้ว"], answer: 2 },
-                        { question: "ผลสุดท้ายชาวนาได้อะไรจากการผ่าท้องห่าน?", options: ["ได้ไข่ทองคำเต็มท้อง", "ไม่พบไข่ทองคำเลยและสูญเสียห่านไป", "พบเพชรพลอยแทน", "ห่านรอดชีวิตและหนีไป"], answer: 1 }
+                        { question: "ผลสุดท้ายชาวนาได้อะไรจากการผ่าท้องห่าน?", options: ["ได้ไข่ทองคำเต็มท้อง", "ไม่พบไข่ทองคำเลยและสูญเสียห่านไป", "พบเพชรพลอยแทน", "ห่านรอดชีวิตและหนีไป"], answer: 1 },
+                        { question: "ชาวนาใช้อุปกรณ์ใดในการผ่าท้องห่าน?", options: ["กรรไกร", "มีด", "ขวาน", "จอบ"], answer: 1 },
+                        { question: "ข้อคิดที่ได้จากนิทานเรื่องนี้คือข้อใด?", options: ["ความโลภมากมักทำให้ลาภที่มีอยู่หายไป", "การเลี้ยงห่านทำให้รวยเร็ว", "ไม่ควรเลี้ยงสัตว์ในฟาร์ม", "ไข่ทองคำหายากมาก"], answer: 0 }
                     ]
                 },
                 {
@@ -687,7 +836,9 @@
                     questions: [
                         { question: "หมาป่ากล่าวหาลูกแกะในเรื่องใด?", options: ["ส่งเสียงดัง", "กินหญ้าของมัน", "ทำน้ำในลำธารขุ่น", "ขโมยอาหาร"], answer: 2 },
                         { question: "ลูกแกะอธิบายความจริงว่าอย่างไร?", options: ["ตนอยู่ปลายน้ำ น้ำจึงไม่ไหลไปหาหมาป่า", "ตนไม่ได้กินน้ำ", "น้ำขุ่นอยู่ก่อนแล้ว", "มีสัตว์อื่นทำน้ำขุ่น"], answer: 0 },
-                        { question: "จุดประสงค์ที่แท้จริงของหมาป่าคืออะไร?", options: ["ต้องการดื่มน้ำใสๆ", "ต้องการหาข้ออ้างเพื่อจับลูกแกะกิน", "ต้องการไล่ลูกแกะไปที่อื่น", "ต้องการตักเตือนลูกแกะเฉยๆ"], answer: 1 }
+                        { question: "จุดประสงค์ที่แท้จริงของหมาป่าคืออะไร?", options: ["ต้องการดื่มน้ำใสๆ", "ต้องการหาข้ออ้างเพื่อจับลูกแกะกิน", "ต้องการไล่ลูกแกะไปที่อื่น", "ต้องการตักเตือนลูกแกะเฉยๆ"], answer: 1 },
+                        { question: "ลูกแกะกำลังทำอะไรอยู่ที่ริมลำธารเมื่อหมาป่ามาพบ?", options: ["กำลังนอนหลับ", "กำลังกินน้ำ", "กำลังว่ายน้ำ", "กำลังวิ่งเล่น"], answer: 1 },
+                        { question: "ข้อคิดจากนิทานเรื่องหมาป่ากับลูกแกะคืออะไร?", options: ["คนพาลมักหาข้ออ้างเพื่อรังแกผู้อื่นเสมอ", "ไม่ควรดื่มน้ำจากลำธาร", "ลูกแกะควรอยู่ต้นน้ำ", "หมาป่าชอบดื่มน้ำสะอาด"], answer: 0 }
                     ]
                 },
                 {
@@ -695,7 +846,9 @@
                     questions: [
                         { question: "การอ่านหนังสือเป็นประจำมีประโยชน์หลักอย่างไร?", options: ["เปิดโลกกว้างและได้รับความรู้ใหม่ๆ", "ทำให้สายตาสั้น", "ทำให้มีเพื่อนน้อยลง", "ทำให้เรียนเก่งโดยไม่ต้องสอบ"], answer: 0 },
                         { question: "ผู้เขียนมักไปยืมหนังสือที่ไหน?", options: ["ร้านหนังสือ", "ห้องสมุดของโรงเรียน", "บ้านเพื่อน", "รถห้องสมุดเคลื่อนที่"], answer: 1 },
-                        { question: "ผู้เขียนเปรียบหนังสือเหมือนกับสิ่งใด?", options: ["คุณครู", "เพื่อนที่ดี", "ของเล่น", "โลกเวทมนตร์"], answer: 1 }
+                        { question: "ผู้เขียนเปรียบหนังสือเหมือนกับสิ่งใด?", options: ["คุณครู", "เพื่อนที่ดี", "ของเล่น", "โลกเวทมนตร์"], answer: 1 },
+                        { question: "นอกจากได้รับความรู้ใหม่ๆ แล้ว การอ่านหนังสือยังช่วยฝึกสิ่งใด?", options: ["ฝึกความแข็งแรงของกล้ามเนื้อ", "ฝึกจินตนาการ", "ฝึกการว่ายน้ำ", "ฝึกการร้องเพลง"], answer: 1 },
+                        { question: "ผู้เขียนชวนเพื่อนๆ ไปยืมหนังสือมาอ่านด้วยกันบ่อยแค่ไหน?", options: ["ทุกสัปดาห์", "ปีละครั้ง", "เดือนละครั้ง", "เฉพาะตอนปิดเทอม"], answer: 0 }
                     ]
                 },
                 {
@@ -703,7 +856,9 @@
                     questions: [
                         { question: "ครอบครัวนี้มีแผนจะไปเที่ยวที่ไหน?", options: ["สวนสัตว์", "พิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ", "สวนสนุก", "ทะเล"], answer: 1 },
                         { question: "สิ่งที่ผู้เขียนตื่นเต้นอยากเห็นมากที่สุดคืออะไร?", options: ["การแสดงมายากล", "โครงกระดูกไดโนเสาร์", "ท้องฟ้าจำลอง", "หุ่นยนต์"], answer: 1 },
-                        { question: "ผู้เขียนตั้งใจจะนำสิ่งใดติดตัวไปด้วย?", options: ["ขนมขบเคี้ยว", "กล้องถ่ายรูป", "สมุดจดบันทึกความรู้", "ของเล่น"], answer: 2 }
+                        { question: "ผู้เขียนตั้งใจจะนำสิ่งใดติดตัวไปด้วย?", options: ["ขนมขบเคี้ยว", "กล้องถ่ายรูป", "สมุดจดบันทึกความรู้", "ของเล่น"], answer: 2 },
+                        { question: "ใครเป็นคนสัญญาว่าจะพาไปเที่ยวในวันหยุดสุดสัปดาห์นี้?", options: ["คุณแม่", "คุณพ่อ", "คุณครู", "คุณลุง"], answer: 1 },
+                        { question: "นอกจากโครงกระดูกไดโนเสาร์แล้ว ผู้เขียนยังจะได้ดูอะไรอีก?", options: ["การแสดงโลมา", "การทดลองวิทยาศาสตร์ที่น่าตื่นตาตื่นใจ", "ภาพยนตร์การ์ตูน", "ดอกไม้ไฟ"], answer: 1 }
                     ]
                 },
                 {
@@ -711,7 +866,9 @@
                     questions: [
                         { question: "ระบบสุริยะของเรามีดาวเคราะห์กี่ดวง?", options: ["7 ดวง", "8 ดวง", "9 ดวง", "10 ดวง"], answer: 1 },
                         { question: "โลกอยู่ในลำดับที่เท่าใดนับจากดวงอาทิตย์?", options: ["ลำดับที่ 1", "ลำดับที่ 2", "ลำดับที่ 3", "ลำดับที่ 4"], answer: 2 },
-                        { question: "ความฝันในอนาคตของผู้เขียนคืออะไร?", options: ["นักวิทยาศาสตร์", "ครูสอนดาราศาสตร์", "นักบินอวกาศ", "นักสำรวจ"], answer: 2 }
+                        { question: "ความฝันในอนาคตของผู้เขียนคืออะไร?", options: ["นักวิทยาศาสตร์", "ครูสอนดาราศาสตร์", "นักบินอวกาศ", "นักสำรวจ"], answer: 2 },
+                        { question: "สิ่งใดที่เป็นศูนย์กลางของระบบสุริยะ ให้แสงสว่างและความอบอุ่น?", options: ["ดวงจันทร์", "โลก", "ดวงอาทิตย์", "ดาวอังคาร"], answer: 2 },
+                        { question: "ผู้เขียนชอบเรียนวิชาใดมากที่สุดตามเนื้อเรื่อง?", options: ["วิชาศิลปะ", "วิชาดาราศาสตร์", "วิชาพละศึกษา", "วิชาดนตรี"], answer: 1 }
                     ]
                 },
                 {
@@ -719,7 +876,9 @@
                     questions: [
                         { question: "ทำไมกาจึงไม่สามารถกินน้ำจากเหยือกได้ในตอนแรก?", options: ["น้ำร้อนเกินไป", "ปากเหยือกแคบเกินไป", "เหยือกว่างเปล่า", "มีสัตว์อื่นเฝ้าอยู่"], answer: 1 },
                         { question: "กาใช้วิธีใดในการแก้ปัญหา?", options: ["ใช้กิ่งไม้ดูดน้ำ", "คาบหินใส่ลงไปจนน้ำล้นขึ้นมา", "ผลักเหยือกให้ล้ม", "เจาะรูที่ก้นเหยือก"], answer: 1 },
-                        { question: "ความสำเร็จของกาเกิดจากสิ่งใด?", options: ["ความมีโชคดี", "ความพยายามและปัญญา", "ความช่วยเหลือจากเพื่อน", "ความแข็งแรง"], answer: 1 }
+                        { question: "ความสำเร็จของกาเกิดจากสิ่งใด?", options: ["ความมีโชคดี", "ความพยายามและปัญญา", "ความช่วยเหลือจากเพื่อน", "ความแข็งแรง"], answer: 1 },
+                        { question: "เมื่อกาใส่หินก้อนเล็กๆ ลงในเหยือกมากขึ้น เกิดผลอย่างไร?", options: ["เหยือกแตกออก", "น้ำล้นขึ้นมาให้กินได้", "น้ำแห้งหายไป", "หินละลายไปกับน้ำ"], answer: 1 },
+                        { question: "ข้อคิดที่กล่าวไว้ในตอนท้ายเรื่องคืออะไร?", options: ["ทำดีได้ดี ทำชั่วได้ชั่ว", "ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น", "น้ำขึ้นให้รีบตัก", "ช้าๆ ได้พร้าเล่มงาม"], answer: 1 }
                     ]
                 },
                 {
@@ -727,7 +886,9 @@
                     questions: [
                         { question: "ชาวนาพบงูเห่าในสภาพใด?", options: ["กำลังกินเหยื่อ", "นอนแข็งใกล้ตายด้วยความหนาว", "บาดเจ็บจากการต่อสู้", "กำลังลอกคราบ"], answer: 1 },
                         { question: "ทำไมงูเห่าจึงกัดชาวนา?", options: ["เพราะชาวนาทำร้ายมัน", "เพราะมันตกใจเมื่อฟื้นขึ้นมา", "เพราะมันหิว", "เพราะป้องกันไข่ของมัน"], answer: 1 },
-                        { question: "สำนวนใดที่ตรงกับเนื้อเรื่องนี้มากที่สุด?", options: ["ทำดีได้ดี", "ทำคุณบูชาโทษ", "จับปลาสองมือ", "เข็นครกขึ้นภูเขา"], answer: 1 }
+                        { question: "สำนวนใดที่ตรงกับเนื้อเรื่องนี้มากที่สุด?", options: ["ทำดีได้ดี", "ทำคุณบูชาโทษ", "จับปลาสองมือ", "เข็นครกขึ้นภูเขา"], answer: 1 },
+                        { question: "ชาวนาช่วยชีวิตงูเห่าด้วยวิธีใด?", options: ["นำอาหารมาให้กิน", "อุ้มขึ้นมาให้ความอบอุ่น", "พาไปหาหมอ", "ก่อกองไฟข้างๆ"], answer: 1 },
+                        { question: "ก่อนตาย ชาวนารำพึงว่าอย่างไร?", options: ["งูเห่าน่ารักมาก", "ไม่ควรสงสารสัตว์ร้าย", "ควรอุ้มงูกลับบ้าน", "อากาศกลางทุ่งหนาวเกินไป"], answer: 1 }
                     ]
                 },
                 {
@@ -735,7 +896,9 @@
                     questions: [
                         { question: "สุนัขเห็นอะไรเมื่อมองลงไปในน้ำ?", options: ["ปลาตัวใหญ่", "เงาของตัวเองที่คาบชิ้นเนื้อ", "สุนัขศัตรู", "ชิ้นเนื้อลอยน้ำมา"], answer: 1 },
                         { question: "ทำไมสุนัขจึงอ้าปากเห่า?", options: ["ทักทายเพื่อน", "ตกใจกลัว", "ต้องการแย่งชิ้นเนื้อที่คิดว่าใหญ่กว่าในน้ำ", "เรียกให้คนมาช่วย"], answer: 2 },
-                        { question: "ผลสุดท้ายของความโลภของสุนัขคืออะไร?", options: ["ได้ชิ้นเนื้อสองชิ้น", "ชิ้นเนื้อตกน้ำหายไป ไม่ได้กินอะไรเลย", "ได้เพื่อนใหม่", "ชิ้นเนื้อเล็กลง"], answer: 1 }
+                        { question: "ผลสุดท้ายของความโลภของสุนัขคืออะไร?", options: ["ได้ชิ้นเนื้อสองชิ้น", "ชิ้นเนื้อตกน้ำหายไป ไม่ได้กินอะไรเลย", "ได้เพื่อนใหม่", "ชิ้นเนื้อเล็กลง"], answer: 1 },
+                        { question: "สุนัขกำลังเดินข้ามสถานที่ใดขณะคาบชิ้นเนื้อกลับบ้าน?", options: ["ข้ามถนน", "ข้ามสะพาน", "ข้ามภูเขา", "ข้ามทุ่งนา"], answer: 1 },
+                        { question: "สุนัขเข้าใจผิดคิดว่าชิ้นเนื้อในน้ำมีลักษณะอย่างไร?", options: ["เล็กกว่าของตัวเอง", "ดูใหญ่กว่าของตัวเอง", "สุกและหอมกว่า", "เป็นกระดูกชิ้นใหญ่"], answer: 1 }
                     ]
                 },
                 {
@@ -743,7 +906,9 @@
                     questions: [
                         { question: "ลิงสองตัวมีปัญหาทะเลาะกันเรื่องอะไร?", options: ["แย่งอาณาเขต", "เรื่องการแบ่งเนยแข็ง", "หาว่าใครฉลาดกว่า", "เรื่องการปีนต้นไม้"], answer: 1 },
                         { question: "แมวเจ้าเล่ห์ใช้วิธีใดในการหลอกกินเนยแข็ง?", options: ["กัดกินทีละข้างอ้างว่าเพื่อปรับตาชั่งให้เท่ากัน", "ขโมยวิ่งหนีไปเลย", "ขอแลกกับปลา", "ขู่ลิงให้กลัว"], answer: 0 },
-                        { question: "ใครเป็นผู้ที่ได้ผลประโยชน์ไปเต็มๆ ในเรื่องนี้?", options: ["ลิงตัวแรก", "ลิงตัวที่สอง", "แมวเจ้าเล่ห์", "ไม่มีใครได้เลย"], answer: 2 }
+                        { question: "ใครเป็นผู้ที่ได้ผลประโยชน์ไปเต็มๆ ในเรื่องนี้?", options: ["ลิงตัวแรก", "ลิงตัวที่สอง", "แมวเจ้าเล่ห์", "ไม่มีใครได้เลย"], answer: 2 },
+                        { question: "แมวใช้อุปกรณ์ใดในการช่วยแบ่งเนยแข็งให้ลิง?", options: ["ไม้บรรทัด", "ตาชั่ง", "มีด", "จานข้าว"], answer: 1 },
+                        { question: "ในตอนจบ ลิงทั้งสองตัวได้กินเนยแข็งหรือไม่?", options: ["ได้กินคนละครึ่ง", "ไม่ได้กินอะไรเลยแม้แต่น้อย", "ได้กินแต่เศษเล็กน้อย", "ได้กินจนอิ่ม"], answer: 1 }
                     ]
                 },
                 {
@@ -751,7 +916,9 @@
                     questions: [
                         { question: "เกิดอุบัติเหตุอะไรขึ้นกับลาแก่?", options: ["ถูกหมาป่าทำร้าย", "ก้าวพลาดตกลงไปในบ่อลึก", "โดนงูกัด", "หลงทางในป่า"], answer: 1 },
                         { question: "ชาวนาแก้ปัญหาในตอนแรกอย่างไร?", options: ["โยนเชือกลงไปช่วย", "ถอดใจและโยนดินกลบหวังจะฝัง", "ตะโกนเรียกให้คนมาช่วย", "ปีนลงไปอุ้มขึ้นมา"], answer: 1 },
-                        { question: "ลาสามารถรอดชีวิตขึ้นมาได้อย่างไร?", options: ["สะบัดดินที่โยนลงมาแล้วเหยียบขึ้นมาเรื่อยๆ", "กระโดดครั้งเดียวพ้นบ่อ", "ร้องจนชาวนาใจอ่อน", "ขุดอุโมงค์หนี"], answer: 0 }
+                        { question: "ลาสามารถรอดชีวิตขึ้นมาได้อย่างไร?", options: ["สะบัดดินที่โยนลงมาแล้วเหยียบขึ้นมาเรื่อยๆ", "กระโดดครั้งเดียวพ้นบ่อ", "ร้องจนชาวนาใจอ่อน", "ขุดอุโมงค์หนี"], answer: 0 },
+                        { question: "ชาวนาเลี้ยงลาแก่ไว้ทำอะไรในฟาร์ม?", options: ["ไว้แข่งวิ่ง", "ไว้ใช้งานในฟาร์ม", "ไว้แสดงละครสัตว์", "ไว้เฝ้าบ้าน"], answer: 1 },
+                        { question: "ในตอนสุดท้าย ลาเป็นอย่างไร?", options: ["ติดอยู่ในบ่อตลอดไป", "สามารถปีนขึ้นจากบ่อได้อย่างปลอดภัย", "ชาวนาลงไปอุ้มขึ้นมา", "มีสัตว์อื่นมาช่วยดึงขึ้น"], answer: 1 }
                     ]
                 },
                 {
@@ -759,7 +926,9 @@
                     questions: [
                         { question: "พระอาทิตย์และลมแข่งขันกันในเรื่องใด?", options: ["ใครทำให้ฝนตกได้", "ใครมีพลังทำให้ชายหนุ่มถอดเสื้อคลุมได้", "ใครวิ่งรอบโลกเร็วกว่า", "ใครสร้างพายุได้ใหญ่กว่า"], answer: 1 },
                         { question: "เมื่อลมพัดอย่างรุนแรง ชายหนุ่มมีปฏิกิริยาอย่างไร?", options: ["รีบถอดเสื้อคลุมทิ้ง", "จับเสื้อคลุมไว้แน่นยิ่งขึ้น", "วิ่งหนีหาที่หลบซ่อน", "ตะโกนด่าทอลม"], answer: 1 },
-                        { question: "นิทานเรื่องนี้สอนให้รู้ว่าอะไร?", options: ["ความรุนแรงแก้ปัญหาได้ทุกสิ่ง", "ความอ่อนโยนเอาชนะความรุนแรงได้", "มนุษย์กลัวความร้อนมากกว่าลม", "พระอาทิตย์มีอำนาจที่สุดในโลก"], answer: 1 }
+                        { question: "นิทานเรื่องนี้สอนให้รู้ว่าอะไร?", options: ["ความรุนแรงแก้ปัญหาได้ทุกสิ่ง", "ความอ่อนโยนเอาชนะความรุนแรงได้", "มนุษย์กลัวความร้อนมากกว่าลม", "พระอาทิตย์มีอำนาจที่สุดในโลก"], answer: 1 },
+                        { question: "พระอาทิตย์ใช้วิธีใดทำให้ชายหนุ่มยอมถอดเสื้อคลุม?", options: ["พัดลมให้แรงกว่าเดิม", "ส่องแสงร้อนอบอ้าวลงมา", "ทำให้ฝนตกหนัก", "ส่งเสียงฟ้าร้อง"], answer: 1 },
+                        { question: "สุดท้ายแล้ว ใครคือผู้ชนะในการทดสอบพลังครั้งนี้?", options: ["ลม", "พระอาทิตย์", "ชายหนุ่ม", "เสมอกัน"], answer: 1 }
                     ]
                 },
                 {
@@ -767,7 +936,9 @@
                     questions: [
                         { question: "อาหารที่หนูนาเลี้ยงหนูเมืองมีลักษณะอย่างไร?", options: ["อาหารหรูหรา", "อาหารแบบธรรมดาเรียบง่าย", "มีแต่เนื้อสัตว์", "เป็นของเหลือทิ้ง"], answer: 1 },
                         { question: "ทำไมการกินอาหารที่บ้านของหนูเมืองจึงไม่มีความสุข?", options: ["อาหารรสชาติไม่อร่อย", "ต้องคอยวิ่งหนีแมวตลอดเวลาขาดความปลอดภัย", "หนูเมืองหวงอาหาร", "อากาศร้อนเกินไป"], answer: 1 },
-                        { question: "ท้ายที่สุดหนูนาตัดสินใจอย่างไร?", options: ["ย้ายมาอยู่เมืองถาวร", "ต่อสู้กับแมว", "ขอกลับไปอยู่ชนบทอย่างสงบ", "ชวนหนูเมืองไปอยู่ป่าลึก"], answer: 2 }
+                        { question: "ท้ายที่สุดหนูนาตัดสินใจอย่างไร?", options: ["ย้ายมาอยู่เมืองถาวร", "ต่อสู้กับแมว", "ขอกลับไปอยู่ชนบทอย่างสงบ", "ชวนหนูเมืองไปอยู่ป่าลึก"], answer: 2 },
+                        { question: "หนูเมืองเดินทางไปเยี่ยมหนูนาที่ใด?", options: ["ที่ตลาดในเมือง", "ที่ชนบท", "ที่ชายทะเล", "ที่สวนสาธารณะ"], answer: 1 },
+                        { question: "สัตว์ชนิดใดที่คอยไล่จับหนูอยู่ที่บ้านของหนูเมือง?", options: ["สุนัข", "แมว", "งู", "นกฮูก"], answer: 1 }
                     ]
                 },
                 {
@@ -775,7 +946,9 @@
                     questions: [
                         { question: "นกอินทรีจับสัตว์ชนิดใดมาได้?", options: ["งู", "กระต่าย", "เต่าหอย", "ปลา"], answer: 2 },
                         { question: "นกอินทรีปล่อยเต่าตกลงใส่โขดหินเพื่อจุดประสงค์ใด?", options: ["เพื่อทดสอบความแข็ง", "เพื่อให้กระดองแตกออกจะได้กินเนื้อ", "เพราะน้ำหนักเยอะเกินไป", "เพื่อสอนให้เต่าบิน"], answer: 1 },
-                        { question: "ผลลัพธ์ของเต่าเป็นอย่างไร?", options: ["กระดองแตกและตกเป็นอาหารของนกอินทรี", "รอดชีวิตเพราะกระดองแข็ง", "คลานหนีรอดไปได้", "ตกลงไปในน้ำปลอดภัย"], answer: 0 }
+                        { question: "ผลลัพธ์ของเต่าเป็นอย่างไร?", options: ["กระดองแตกและตกเป็นอาหารของนกอินทรี", "รอดชีวิตเพราะกระดองแข็ง", "คลานหนีรอดไปได้", "ตกลงไปในน้ำปลอดภัย"], answer: 0 },
+                        { question: "หลังจากจับเต่าได้แล้ว นกอินทรีทำสิ่งใดเป็นอันดับแรก?", options: ["บินขึ้นสูงบนท้องฟ้าอย่างรวดเร็ว", "วางเต่าไว้บนกิ่งไม้", "นำเต่าไปล้างน้ำ", "แบ่งเต่าให้เพื่อน"], answer: 0 },
+                        { question: "นกอินทรีปล่อยเต่าให้ตกลงไปกระทบกับสิ่งใด?", options: ["พื้นทรายนุ่ม", "โขดหินด้านล่าง", "ผิวน้ำในบึง", "หลังคาบ้าน"], answer: 1 }
                     ]
                 },
                 {
@@ -783,7 +956,9 @@
                     questions: [
                         { question: "ใครเป็นผู้ช่วยชีวิตมดที่กำลังจมน้ำ?", options: ["กบ", "นกพิราบ", "ปลา", "เต่า"], answer: 1 },
                         { question: "นกพิราบช่วยมดด้วยวิธีการใด?", options: ["บินโฉบลงไปคาบขึ้นมา", "โยนใบไม้ลงไปให้มดเกาะ", "ร้องเรียกให้คนมาช่วย", "ใช้ปีกพัดน้ำให้แห้ง"], answer: 1 },
-                        { question: "ในเวลาต่อมามดตอบแทนบุญคุณนกพิราบอย่างไร?", options: ["หาอาหารมาให้", "เตือนภัยล่วงหน้า", "กัดเท้านายพรานที่กำลังจะยิงนก", "ช่วยซ่อมรังนก"], answer: 2 }
+                        { question: "ในเวลาต่อมามดตอบแทนบุญคุณนกพิราบอย่างไร?", options: ["หาอาหารมาให้", "เตือนภัยล่วงหน้า", "กัดเท้านายพรานที่กำลังจะยิงนก", "ช่วยซ่อมรังนก"], answer: 2 },
+                        { question: "มดพลัดตกลงไปในน้ำเชี่ยวได้อย่างไร?", options: ["กระโดดลงไปว่ายน้ำ", "เดินไปดื่มน้ำที่ริมลำธารแล้วลื่นตก", "ถูกลมพัดปลิวตกน้ำ", "ถูกกบผลักตกลงไป"], answer: 1 },
+                        { question: "มดเกาะสิ่งใดจึงรอดชีวิตขึ้นมาจากน้ำได้?", options: ["กิ่งไม้แห้ง", "ใบไม้", "หลังเต่า", "ก้อนหิน"], answer: 1 }
                     ]
                 },
                 {
@@ -791,22 +966,26 @@
                     questions: [
                         { question: "ในการข้ามแม่น้ำครั้งแรก เหตุใดภาระบนหลังลาจึงเบาลง?", options: ["เกลือละลายน้ำหายไป", "พ่อค้าเอาของลง", "กระสอบขาดของหล่น", "ลาแข็งแรงขึ้น"], answer: 0 },
                         { question: "ลาแสดงความเจ้าเล่ห์อย่างไรในวันต่อมา?", options: ["แกล้งเดินกะเผลก", "แกล้งลื่นตกน้ำอีกเพื่อจะได้สบาย", "วิ่งหนีเข้าป่า", "กัดพ่อค้า"], answer: 1 },
-                        { question: "พ่อค้าแก้เผ็ดความเจ้าเล่ห์ของลาด้วยวิธีใด?", options: ["ตีลาอย่างหนัก", "บรรทุกหินก้อนใหญ่", "เปลี่ยนเป็นบรรทุกนุ่นซึ่งจะดูดน้ำและหนักขึ้น", "ไม่ให้ลากินอาหาร"], answer: 2 }
+                        { question: "พ่อค้าแก้เผ็ดความเจ้าเล่ห์ของลาด้วยวิธีใด?", options: ["ตีลาอย่างหนัก", "บรรทุกหินก้อนใหญ่", "เปลี่ยนเป็นบรรทุกนุ่นซึ่งจะดูดน้ำและหนักขึ้น", "ไม่ให้ลากินอาหาร"], answer: 2 },
+                        { question: "พ่อค้าขับลาบรรทุกเกลือข้ามสถานที่ใด?", options: ["ข้ามสะพานไม้", "ข้ามแม่น้ำ", "ข้ามภูเขา", "ข้ามทะเลทราย"], answer: 1 },
+                        { question: "เมื่อเกลือละลายน้ำหายไป ลาลุกขึ้นยืนแล้วรู้สึกอย่างไร?", options: ["หนักกว่าเดิม", "เบาสบาย", "หนาวสั่น", "หิวมาก"], answer: 1 }
                     ]
                 }
             ]
         };
 
-        // โครงสร้างคีย์บอร์ด (Layout) แป้นพิมพ์เกษมณี
+        // โครงสร้างคีย์บอร์ด (Layout) แป้นพิมพ์เกษมณีมาตรฐาน (TIS 820-2538)
         const keyboardLayout = [
             [
-                { base: '_', shift: '%', finger: 'l4' }, { base: 'ๅ', shift: '+', finger: 'l4' }, { base: '/', shift: '๑', finger: 'l4' },
-                { base: '-', shift: '๒', finger: 'l3' }, { base: 'ภ', shift: '๓', finger: 'l2' }, { base: 'ถ', shift: '๔', finger: 'l1' },
-                { base: 'ุ', shift: 'ู', finger: 'l1' }, { base: 'ึ', shift: '฿', finger: 'r1' }, { base: 'ค', shift: '๕', finger: 'r1' },
-                { base: 'ต', shift: '๖', finger: 'r2' }, { base: 'จ', shift: '๗', finger: 'r3' }, { base: 'ข', shift: '๘', finger: 'r4' },
+                // แถวที่ 1 (แถวตัวเลข): ` 1 2 3 4 5 6 7 8 9 0 - =
+                { base: '_', shift: '%', finger: 'l4' }, { base: 'ๅ', shift: '+', finger: 'l4' }, { base: '/', shift: '๑', finger: 'l3' },
+                { base: '-', shift: '๒', finger: 'l2' }, { base: 'ภ', shift: '๓', finger: 'l1' }, { base: 'ถ', shift: '๔', finger: 'l1' },
+                { base: 'ุ', shift: 'ู', finger: 'r1' }, { base: 'ึ', shift: '฿', finger: 'r1' }, { base: 'ค', shift: '๕', finger: 'r2' },
+                { base: 'ต', shift: '๖', finger: 'r3' }, { base: 'จ', shift: '๗', finger: 'r4' }, { base: 'ข', shift: '๘', finger: 'r4' },
                 { base: 'ช', shift: '๙', finger: 'r4' }
             ],
             [
+                // แถวที่ 2 (แถวบน): Q W E R T Y U I O P [ ] \
                 { base: 'ๆ', shift: '๐', finger: 'l4' }, { base: 'ไ', shift: '"', finger: 'l3' }, { base: 'ำ', shift: 'ฎ', finger: 'l2' },
                 { base: 'พ', shift: 'ฑ', finger: 'l1' }, { base: 'ะ', shift: 'ธ', finger: 'l1' }, { base: 'ั', shift: 'ํ', finger: 'r1' },
                 { base: 'ี', shift: '๊', finger: 'r1' }, { base: 'ร', shift: 'ณ', finger: 'r2' }, { base: 'น', shift: 'ฯ', finger: 'r3' },
@@ -814,6 +993,7 @@
                 { base: 'ฃ', shift: 'ฅ', finger: 'r4' }
             ],
             [
+                // แถวที่ 3 (แป้นเหย้า): A S D F G H J K L ; ' Enter
                 { base: 'ฟ', shift: 'ฤ', finger: 'l4' }, { base: 'ห', shift: 'ฆ', finger: 'l3' }, { base: 'ก', shift: 'ฏ', finger: 'l2' },
                 { base: 'ด', shift: 'โ', finger: 'l1' }, { base: 'เ', shift: 'ฌ', finger: 'l1' },
                 { base: '้', shift: '็', finger: 'r1' }, { base: '่', shift: '๋', finger: 'r1' },
@@ -822,10 +1002,11 @@
                 { base: 'enter', shift: 'enter', finger: 'key-enter' }
             ],
             [
-                { base: 'shift', shift: 'shift', finger: 'key-shift' }, { base: 'ผ', shift: 'ฉ', finger: 'l4' }, { base: 'ป', shift: 'ฮ', finger: 'l3' },
-                { base: 'แ', shift: 'ฺ', finger: 'l2' }, { base: 'อ', shift: '์', finger: 'l1' }, { base: 'ิ', shift: '?', finger: 'l1' },
-                { base: 'ื', shift: 'ฒ', finger: 'r1' }, { base: 'ท', shift: 'ฬ', finger: 'r1' }, { base: 'ม', shift: 'ฦ', finger: 'r2' },
-                { base: 'ใ', shift: 'ๆ', finger: 'r3' }, { base: 'ฝ', shift: 'ๆ', finger: 'r4' }, { base: 'shift', shift: 'shift', finger: 'key-shift' }
+                // แถวที่ 4 (แถวล่าง): Shift Z X C V B N M , . / Shift
+                { base: 'shift', shift: 'shift', finger: 'key-shift' }, { base: 'ผ', shift: '(', finger: 'l4' }, { base: 'ป', shift: ')', finger: 'l3' },
+                { base: 'แ', shift: 'ฉ', finger: 'l2' }, { base: 'อ', shift: 'ฮ', finger: 'l1' }, { base: 'ิ', shift: 'ฺ', finger: 'l1' },
+                { base: 'ื', shift: '์', finger: 'r1' }, { base: 'ท', shift: '?', finger: 'r1' }, { base: 'ม', shift: 'ฒ', finger: 'r2' },
+                { base: 'ใ', shift: 'ฬ', finger: 'r3' }, { base: 'ฝ', shift: 'ฦ', finger: 'r4' }, { base: 'shift', shift: 'shift', finger: 'key-shift' }
             ],
             [
                 { base: ' ', shift: ' ', finger: 'finger-thumb' } // Spacebar
@@ -840,6 +1021,9 @@
         let streak = 0;
         let currentQuizData = null; // เก็บข้อมูลคำถามจับใจความปัจจุบัน
         let currentQuestionIndex = 0; // เก็บข้อคำถามปัจจุบันที่กำลังแสดง
+        let quizScore = 0; // คะแนนที่ทำได้ในชุดคำถามปัจจุบัน (เต็ม 5)
+        let quizAnswersHistory = []; // เก็บประวัติถูก/ผิดของแต่ละข้อ
+        const QUIZ_PASS_SCORE = 3; // เกณฑ์ผ่านตั้งแต่ 3 คะแนนขึ้นไป (เต็ม 5)
 
         // ระบบเก็บสถิติแยกตามระดับ
         let stats = {
@@ -1026,6 +1210,8 @@
                 currentText = chosenItem.text;
                 currentQuizData = chosenItem;
                 currentQuestionIndex = 0; // รีเซ็ตข้อคำถามเมื่อเริ่มเรื่องใหม่
+                quizScore = 0;
+                quizAnswersHistory = [];
             } else {
                 currentText = chosenItem;
                 currentQuizData = null;
@@ -1039,21 +1225,95 @@
             updateLevelButtons();
 
             const displayDiv = document.getElementById('text-display');
+            displayDiv.scrollTop = 0;
+            displayDiv.classList.toggle('level-3-mode', level === 3);
             if(level === 3) {
-                displayDiv.style.fontSize = 'clamp(1.15rem, 3.2vh, 1.65rem)';
                 displayDiv.style.textAlign = 'left';
-                displayDiv.style.lineHeight = '1.65';
+                displayDiv.style.lineHeight = '1.45';
+                displayDiv.style.overflowY = 'visible';
             } else if(level === 2) {
-                displayDiv.style.fontSize = 'clamp(1.6rem, 5vh, 2.75rem)';
+                displayDiv.style.fontSize = 'clamp(1.8rem, 5.5vh, 3.1rem)';
                 displayDiv.style.textAlign = 'center';
                 displayDiv.style.lineHeight = '1.7';
+                displayDiv.style.overflowY = 'auto';
             } else {
-                displayDiv.style.fontSize = 'clamp(2rem, 6.5vh, 3.6rem)';
+                displayDiv.style.fontSize = 'clamp(2.2rem, 7vh, 4rem)';
                 displayDiv.style.textAlign = 'center';
                 displayDiv.style.lineHeight = '1.7';
+                displayDiv.style.overflowY = 'auto';
             }
 
             renderText();
+            if (level === 3) {
+                fitLevel3Text();
+                requestAnimationFrame(() => fitLevel3Text());
+            }
+            updateHighlight();
+        }
+
+        // ปรับขนาดตัวอักษรระดับ 3 ให้ใหญ่เต็มพื้นที่กรอบทั้งแนวตั้งและแนวนอนโดยไม่ต้องเลื่อน
+        function fitLevel3Text() {
+            if (currentLevel !== 3) return;
+            const container = document.getElementById('game-container');
+            const topBar = container.querySelector('.game-top-bar');
+            const displayDiv = document.getElementById('text-display');
+            if (!container || !displayDiv) return;
+
+            const cStyle = window.getComputedStyle(container);
+            const padY = parseFloat(cStyle.paddingTop) + parseFloat(cStyle.paddingBottom);
+            const padX = parseFloat(cStyle.paddingLeft) + parseFloat(cStyle.paddingRight);
+            let topBarH = 0;
+            if (topBar) {
+                const tbStyle = window.getComputedStyle(topBar);
+                topBarH = topBar.offsetHeight + parseFloat(tbStyle.marginTop) + parseFloat(tbStyle.marginBottom);
+            }
+
+            const availableHeight = container.clientHeight - padY - topBarH - 2;
+            const availableWidth = container.clientWidth - padX;
+            if (availableHeight <= 40 || availableWidth <= 100) return;
+
+            const maxFontSize = 48;
+            const minFontSize = 18;
+            const keepSingleLines = availableWidth >= 560;
+
+            displayDiv.style.overflowY = 'visible';
+            displayDiv.style.whiteSpace = keepSingleLines ? 'pre' : 'pre-wrap';
+
+            let fontSize = maxFontSize;
+            displayDiv.style.fontSize = fontSize + 'px';
+
+            while (fontSize > minFontSize) {
+                const tooTall = displayDiv.scrollHeight > availableHeight;
+                const tooWide = keepSingleLines && displayDiv.scrollWidth > availableWidth;
+                if (!tooTall && !tooWide) break;
+                fontSize -= 0.5;
+                displayDiv.style.fontSize = fontSize + 'px';
+            }
+
+            displayDiv.style.whiteSpace = 'pre-wrap';
+
+            if (displayDiv.scrollHeight > availableHeight + 4) {
+                displayDiv.style.overflowY = 'auto';
+            }
+        }
+
+        // ฟังก์ชันเริ่มพิมพ์เรื่องเดิมซ้ำอีกครั้งเมื่อตอบคำถามไม่ผ่านเกณฑ์
+        function replayCurrentStory() {
+            document.getElementById('quiz-modal').style.display = 'none';
+            currentIndex = 0;
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            quizAnswersHistory = [];
+            isPlaying = true;
+
+            const displayDiv = document.getElementById('text-display');
+            displayDiv.scrollTop = 0;
+
+            renderText();
+            if (currentLevel === 3) {
+                fitLevel3Text();
+                requestAnimationFrame(() => fitLevel3Text());
+            }
             updateHighlight();
         }
 
@@ -1077,6 +1337,7 @@
                     currentSpan.classList.add('upper-combining');
                 }
 
+                // ไฮไลท์พยัญชนะฐานที่สระหรือวรรณยุกต์นี้เกาะอยู่
                 let baseIdx = currentIndex - 1;
                 while (baseIdx >= 0 && combiningChars.has(currentText[baseIdx])) {
                     baseIdx--;
@@ -1087,11 +1348,12 @@
             }
         }
 
+        // แสดงข้อความบนจอ
         function renderText() {
             const display = document.getElementById('text-display');
             display.innerHTML = '';
 
-            Array.from(currentText).forEach((char, index) => {
+            Array.from(currentText).forEach((char) => {
                 const span = document.createElement('span');
                 span.className = 'char';
 
@@ -1113,6 +1375,7 @@
             updateCursorCharHighlight();
         }
 
+        // หาว่าตัวอักษรนี้อยู่ที่ปุ่มไหน และต้องกด Shift ไหม
         function findKeyInfo(charToFind) {
             if (charToFind === ' ') return { id: 'key-Space', shift: false };
             if (charToFind === '\n') return { id: 'key-Enter', shift: false };
@@ -1120,6 +1383,7 @@
             for (let r = 0; r < keyboardLayout.length; r++) {
                 for (let k = 0; k < keyboardLayout[r].length; k++) {
                     const key = keyboardLayout[r][k];
+                    if (key.base === 'shift' || key.base === 'enter' || key.base === ' ') continue;
                     if (key.base === charToFind) return { id: `key-${r}-${k}`, shift: false };
                     if (key.shift === charToFind) return { id: `key-${r}-${k}`, shift: true };
                 }
@@ -1127,6 +1391,7 @@
             return null;
         }
 
+        // อัปเดตไฮไลท์แป้นพิมพ์เพื่อใบ้
         function updateHighlight() {
             document.querySelectorAll('.key').forEach(k => {
                 k.classList.remove('glow', 'glow-shift');
@@ -1149,21 +1414,54 @@
             }
         }
 
+        // สร้างแถบจุดแสดงสถานะคำถามทั้ง 5 ข้อ
+        function renderQuizDots(containerId, total) {
+            const dotsEl = document.getElementById(containerId);
+            if (!dotsEl) return;
+            dotsEl.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'quiz-dot';
+                if (i < quizAnswersHistory.length) {
+                    if (quizAnswersHistory[i]) {
+                        dot.classList.add('correct');
+                        dot.innerText = '✓';
+                    } else {
+                        dot.classList.add('wrong');
+                        dot.innerText = '✕';
+                    }
+                } else if (i === currentQuestionIndex && containerId === 'quiz-progress-dots') {
+                    dot.classList.add('active');
+                    dot.innerText = i + 1;
+                } else {
+                    dot.innerText = i + 1;
+                }
+                dotsEl.appendChild(dot);
+            }
+        }
+
         // แสดงคำถามจับใจความเมื่อพิมพ์เลเวล 3 จบ
         function showQuizModal() {
             if (!currentQuizData || !currentQuizData.questions || currentQuizData.questions.length === 0) return;
             const modal = document.getElementById('quiz-modal');
+            const qSection = document.getElementById('quiz-question-section');
+            const rSection = document.getElementById('quiz-result-section');
             const qText = document.getElementById('quiz-question-text');
             const grid = document.getElementById('quiz-options-grid');
             const feedback = document.getElementById('quiz-feedback');
             const title = document.getElementById('quiz-title');
 
+            qSection.style.display = 'block';
+            rSection.style.display = 'none';
+
+            const totalQuestions = currentQuizData.questions.length;
             const currentQ = currentQuizData.questions[currentQuestionIndex];
 
-            // อัปเดตหัวข้อให้แสดงว่าอยู่ข้อที่เท่าไหร่
             if (title) {
-                title.innerText = `ทดสอบจับใจความ (${currentQuestionIndex + 1}/${currentQuizData.questions.length})`;
+                title.innerText = `ทดสอบจับใจความ (${currentQuestionIndex + 1}/${totalQuestions})`;
             }
+
+            renderQuizDots('quiz-progress-dots', totalQuestions);
 
             qText.innerText = currentQ.question;
             grid.innerHTML = '';
@@ -1174,12 +1472,56 @@
                 btn.className = 'w-full p-3 rounded-xl text-left font-semibold text-sm md:text-base transition border-2 border-[#E3D2FF] bg-[#FAF5FF] hover:bg-[#F0DEFF]';
                 btn.style.color = 'var(--ink)';
                 btn.innerHTML = `<span class="inline-block w-6 h-6 rounded-full text-center mr-2 text-xs font-bold leading-6" style="background:#CDB2FF; color:#40158A;">${idx + 1}</span> ${opt}`;
-                
+
                 btn.onclick = () => checkQuizAnswer(idx, btn);
                 grid.appendChild(btn);
             });
 
             modal.style.display = 'flex';
+        }
+
+        // แสดงหน้าสรุปผลคะแนนเต็ม 5 พร้อมสัญลักษณ์ผ่าน/ไม่ผ่าน
+        function showQuizResult() {
+            const qSection = document.getElementById('quiz-question-section');
+            const rSection = document.getElementById('quiz-result-section');
+            const iconEl = document.getElementById('quiz-result-icon');
+            const stampWrap = document.getElementById('quiz-result-stamp-wrap');
+            const scoreEl = document.getElementById('quiz-score-display');
+            const msgEl = document.getElementById('quiz-result-message');
+            const actionBtn = document.getElementById('quiz-result-action-btn');
+
+            const totalQuestions = currentQuizData.questions.length;
+            const passed = quizScore >= QUIZ_PASS_SCORE;
+
+            qSection.style.display = 'none';
+            rSection.style.display = 'block';
+
+            scoreEl.innerText = `ได้ ${quizScore} / ${totalQuestions} คะแนน`;
+            renderQuizDots('quiz-result-dots', totalQuestions);
+
+            if (passed) {
+                playSound('win');
+                fireConfetti();
+                iconEl.innerText = '🏆';
+                stampWrap.innerHTML = `<span class="result-stamp passed">✅ ผ่านแล้ว! ยอดเยี่ยมมาก</span>`;
+                scoreEl.style.color = 'var(--leaf)';
+                msgEl.innerText = 'เก่งมากเลย! หนูอ่านและจับใจความเรื่องนี้ได้ดีมาก พร้อมไปลุยนิทานเรื่องต่อไปกันเลย!';
+                actionBtn.innerText = 'ไปนิทานเรื่องต่อไป ▶';
+                actionBtn.style.background = 'linear-gradient(135deg, #2FA968, #1F8A50)';
+                actionBtn.onclick = () => {
+                    document.getElementById('quiz-modal').style.display = 'none';
+                    startGame(3);
+                };
+            } else {
+                playSound('wrong');
+                iconEl.innerText = '📖';
+                stampWrap.innerHTML = `<span class="result-stamp failed">🔄 ยังไม่ผ่านเกณฑ์</span>`;
+                scoreEl.style.color = 'var(--berry)';
+                msgEl.innerText = `ต้องได้ตั้งแต่ ${QUIZ_PASS_SCORE} คะแนนขึ้นไปจึงจะผ่านนะ ลองกลับไปพิมพ์และอ่านเรื่องเดิมซ้ำอีกรอบเพื่อทบทวนกันเถอะ!`;
+                actionBtn.innerText = 'กลับไปพิมพ์เรื่องเดิมอีกครั้ง ↺';
+                actionBtn.style.background = 'linear-gradient(135deg, #FF6B4A, #E14F2E)';
+                actionBtn.onclick = () => replayCurrentStory();
+            }
         }
 
         // ตรวจสอบคำตอบของนักเรียน
@@ -1189,53 +1531,55 @@
 
             allBtns.forEach(b => b.style.pointerEvents = 'none'); // ล็อคปุ่มกันกดซ้ำ
 
+            const totalQuestions = currentQuizData.questions.length;
             const currentQ = currentQuizData.questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQ.answer;
 
-            if (selectedIndex === currentQ.answer) {
+            if (isCorrect) {
+                quizScore++;
+                quizAnswersHistory.push(true);
+                renderQuizDots('quiz-progress-dots', totalQuestions);
+
                 playSound('correct');
                 btnElement.style.background = '#E4F7EC';
                 btnElement.style.borderColor = '#2FA968';
                 btnElement.style.color = '#1B7A45';
-                
-                if (currentQuestionIndex < currentQuizData.questions.length - 1) {
-                    feedback.innerHTML = '<span style="color:#2FA968;">🎉 ถูกต้อง! เตรียมตัวไปข้อต่อไป...</span>';
-                    setTimeout(() => {
-                        currentQuestionIndex++;
-                        showQuizModal();
-                    }, 1400);
+
+                if (currentQuestionIndex < totalQuestions - 1) {
+                    feedback.innerHTML = '<span style="color:#2FA968;">🎉 ถูกต้อง! ไปข้อต่อไปกันเลย...</span>';
                 } else {
-                    feedback.innerHTML = '<span style="color:#2FA968;">🎉 ยอดเยี่ยม! ตอบถูกหมดเลย ไปลุยเรื่องต่อไปกัน!</span>';
-                    setTimeout(() => {
-                        document.getElementById('quiz-modal').style.display = 'none';
-                        startGame(3);
-                    }, 1800);
+                    feedback.innerHTML = '<span style="color:#2FA968;">🎉 ถูกต้อง! กำลังสรุปคะแนน...</span>';
                 }
             } else {
+                quizAnswersHistory.push(false);
+                renderQuizDots('quiz-progress-dots', totalQuestions);
+
                 playSound('wrong');
                 btnElement.style.background = '#FFE9ED';
                 btnElement.style.borderColor = '#FF4D6D';
                 btnElement.style.color = '#B31432';
-                
-                if (currentQuestionIndex < currentQuizData.questions.length - 1) {
-                    feedback.innerHTML = '<span style="color:#FF4D6D;">❌ ยังไม่ถูกต้องน้า! ลองข้อต่อไปสิ</span>';
+
+                if (currentQuestionIndex < totalQuestions - 1) {
+                    feedback.innerHTML = '<span style="color:#FF4D6D;">❌ ยังไม่ถูกต้องนะ ดูเฉลยสีเขียวแล้วไปข้อต่อไปกัน!</span>';
                 } else {
-                    feedback.innerHTML = '<span style="color:#FF4D6D;">❌ ยังไม่ถูกต้อง จบเกมแล้ว!</span>';
+                    feedback.innerHTML = '<span style="color:#FF4D6D;">❌ ยังไม่ถูกต้อง กำลังสรุปคะแนน...</span>';
                 }
 
                 // เฉลยข้อที่ถูก
                 allBtns[currentQ.answer].style.background = '#E4F7EC';
                 allBtns[currentQ.answer].style.borderColor = '#2FA968';
-
-                setTimeout(() => {
-                    if (currentQuestionIndex < currentQuizData.questions.length - 1) {
-                        currentQuestionIndex++;
-                        showQuizModal();
-                    } else {
-                        document.getElementById('quiz-modal').style.display = 'none';
-                        startGame(3);
-                    }
-                }, 2200);
+                allBtns[currentQ.answer].style.color = '#1B7A45';
             }
+
+            const delay = isCorrect ? 1100 : 1800;
+            setTimeout(() => {
+                if (currentQuestionIndex < totalQuestions - 1) {
+                    currentQuestionIndex++;
+                    showQuizModal();
+                } else {
+                    showQuizResult();
+                }
+            }, delay);
         }
 
         // ตรวจจับการกดคีย์บอร์ด
@@ -1335,6 +1679,17 @@
                 document.querySelectorAll('.key-shift-btn').forEach(btn => btn.classList.remove('active'));
             }
         });
+
+        // ปรับขนาดตัวหนังสือระดับ 3 ใหม่อัตโนมัติทุกครั้งที่ย่อหรือขยายหน้าต่างเบราว์เซอร์
+        window.addEventListener('resize', () => {
+            if (currentLevel === 3) fitLevel3Text();
+        });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                if (currentLevel === 3) fitLevel3Text();
+            });
+        }
 
         renderKeyboard();
         updateStatsUI();
